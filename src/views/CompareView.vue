@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen w-full relative bg-slate-950 flex flex-col pt-24 pb-6 px-6 overflow-hidden">
+  <div class="min-h-screen w-full relative bg-slate-950 flex flex-col pt-24 pb-6 pl-24 md:pl-28 pr-6 overflow-hidden">
     <!-- Header Controls -->
     <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-cyan-500/10 pb-4 mb-6">
       <div>

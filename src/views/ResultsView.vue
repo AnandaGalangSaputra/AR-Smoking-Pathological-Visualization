@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen w-full relative bg-slate-950 flex items-center justify-center p-6 pt-24 overflow-hidden">
+  <div class="min-h-screen w-full relative bg-slate-950 flex items-center justify-center pr-6 pb-6 pl-24 md:pl-28 pt-24 overflow-hidden">
     <!-- Main Diagnostics Container -->
     <div class="relative max-w-3xl w-full glass-panel border border-cyan-500/30 p-8 md:p-10 rounded-3xl flex flex-col items-center shadow-[0_0_50px_rgba(0,240,255,0.1)] z-10">
       <!-- Tech Corners -->

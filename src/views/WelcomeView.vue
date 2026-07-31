@@ -15,13 +15,11 @@
       <div class="tech-corner tech-corner-bl border-cyan-400 w-6 h-6"></div>
       <div class="tech-corner tech-corner-br border-cyan-400 w-6 h-6"></div>
 
-      <!-- Sci-fi Biohazard/Medical Logo Placeholder -->
-      <div class="relative w-20 h-20 mb-8 flex items-center justify-center">
+      <!-- Actual Logo -->
+      <div class="relative w-32 h-32 mb-8 flex items-center justify-center">
         <div class="absolute inset-0 border border-cyan-400/30 rounded-full animate-[spin_12s_linear_infinite]"></div>
         <div class="absolute inset-2 border-2 border-dashed border-cyan-400/60 rounded-full animate-[spin_8s_linear_infinite_reverse]"></div>
-        <div class="absolute w-12 h-12 bg-cyan-500/10 rounded-full flex items-center justify-center border border-cyan-400/30 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
-          <HeartPulse class="w-6 h-6 text-cyan-400 animate-pulse" />
-        </div>
+        <img src="@/assets/images/Logo Gram.png" alt="AR Smoking Logo" class="w-24 h-24 object-contain z-10 drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]" />
       </div>
 
       <!-- Titles -->

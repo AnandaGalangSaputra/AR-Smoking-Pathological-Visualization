@@ -25,80 +25,28 @@
         :auto-rotate-speed="1.5"
       />
 
-      <!-- Anatomy Placeholder Stack -->
-      <TresGroup>
-        <!-- 1. HEAD: Wireframe skull placeholder -->
-        <TresMesh :position="[0, 2.5, 0]" @click="selectOrganById('head')">
-          <TresSphereGeometry :args="[0.5, 24, 24]" />
-          <TresMeshStandardMaterial 
-            :color="store.currentOrganIndex === 0 ? '#00f0ff' : '#043b5c'" 
-            :wireframe="true" 
-            :emissive="store.currentOrganIndex === 0 ? '#00f0ff' : '#011627'"
-            :emissive-intensity="0.5"
-          />
-        </TresMesh>
+      <!-- Anatomy Models -->
+      <Suspense>
+        <!-- Rotasi 90 derajat (-Math.PI / 2) agar organ yang menyamping menghadap ke depan -->
+        <TresGroup :rotation="[0, -Math.PI / 2, 0]">
+          <!-- 1. HEAD (Anatomy) -->
+          <GLTFModel path="/models/3D anatomy model.glb" draco :position="[0, 0, 0]" :visible="store.currentOrganIndex === 0" @click="selectOrganById('head')" />
 
-        <!-- 2. MOUTH: Small indicator connector -->
-        <TresMesh :position="[0, 1.9, 0.2]" @click="selectOrganById('mouth')">
-          <TresCylinderGeometry :args="[0.15, 0.15, 0.2, 16]" />
-          <TresMeshStandardMaterial 
-            :color="mouthColor" 
-            :emissive="mouthColor"
-            :emissive-intensity="store.currentOrganIndex === 1 ? 1.0 : 0.2"
-            :roughness="0.1"
-          />
-        </TresMesh>
+          <!-- 2. MOUTH -->
+          <GLTFModel path="/models/3D mouth model.glb" draco :position="[0, 0, 0]" :visible="store.currentOrganIndex === 1" @click="selectOrganById('mouth')" />
 
-        <!-- 3. THROAT: Translucent airway tube -->
-        <TresMesh :position="[0, 1.35, 0.1]" @click="selectOrganById('throat')">
-          <TresCylinderGeometry :args="[0.08, 0.08, 0.9, 16]" />
-          <TresMeshStandardMaterial 
-            :color="store.currentOrganIndex === 2 ? '#00f0ff' : '#1e293b'" 
-            :transparent="true" 
-            :opacity="0.6"
-            :wireframe="store.currentOrganIndex !== 2"
-          />
-        </TresMesh>
+          <!-- 3. THROAT/LARYNX -->
+          <GLTFModel path="/models/3D larynx model.glb" draco :position="[0, 0, 0]" :visible="store.currentOrganIndex === 2" @click="selectOrganById('throat')" />
 
-        <!-- 4 & 5. LUNGS (Healthy and Damaged are visualized as the same morphing model) -->
-        <TresGroup :position="[0, 0.5, 0]" :scale="[breathingScale, breathingScale, breathingScale]">
-          <!-- Left Lung -->
-          <TresMesh :position="[-0.32, 0, 0]" @click="selectLung">
-            <TresSphereGeometry :args="[0.28, 16, 16]" />
-            <TresMeshStandardMaterial 
-              :color="lungColor"
-              :roughness="0.5"
-              :metalness="0.1"
-              :transparent="true"
-              :opacity="0.95"
-            />
-          </TresMesh>
-          <!-- Right Lung -->
-          <TresMesh :position="[0.32, 0, 0]" @click="selectLung">
-            <TresSphereGeometry :args="[0.28, 16, 16]" />
-            <TresMeshStandardMaterial 
-              :color="lungColor"
-              :roughness="0.5"
-              :metalness="0.1"
-              :transparent="true"
-              :opacity="0.95"
-            />
-          </TresMesh>
-        </TresGroup>
+          <!-- 4 & 5. LUNGS -->
+          <TresGroup :position="[0, 0, 0]" :visible="store.currentOrganIndex === 3 || store.currentOrganIndex === 4" @click="selectLung">
+             <GLTFModel path="/models/3D paru-paru model.glb" draco />
+          </TresGroup>
 
-        <!-- 6. HEART: Pulsing red cardial sphere -->
-        <TresMesh 
-          :position="[-0.12, 0.45, 0.22]" 
-          :scale="[heartScale, heartScale, heartScale]" 
-          @click="selectOrganById('heart')"
-        >
-          <TresSphereGeometry :args="[0.12, 16, 16]" />
-          <TresMeshStandardMaterial 
-            :color="heartColor"
-            :emissive="heartColor"
-            :emissive-intensity="store.currentOrganIndex === 5 ? 1.0 : 0.3"
-          />
-        </TresMesh>
+          <!-- 6. HEART -->
+          <TresGroup :position="[0, 0, 0]" :visible="store.currentOrganIndex === 5" @click="selectOrganById('heart')">
+             <GLTFModel path="/models/3D heart model.glb" draco />
+          </TresGroup>
 
         <!-- Smoke Particles System -->
         <TresGroup v-if="showSmoke">
@@ -116,7 +64,25 @@
             />
           </TresMesh>
         </TresGroup>
-      </TresGroup>
+        </TresGroup>
+      </Suspense>
+
+      <!-- Edukasi Bahaya Merokok Overlay inside 3D -->
+      <Html
+        v-if="store.currentOrgan && store.currentOrgan.id !== 'healthy-lung'"
+        :position="[targetLookAt[0] + 0.4, targetLookAt[1] + 0.1, targetLookAt[2]]"
+        center
+      >
+        <div class="bg-slate-900/90 border border-rose-500/50 p-3 rounded-xl w-60 backdrop-blur-md shadow-[0_0_15px_rgba(244,63,94,0.3)] pointer-events-none transition-all duration-300">
+          <div class="flex items-center gap-1.5 mb-1.5 border-b border-rose-500/30 pb-1.5">
+            <AlertOctagon class="w-3.5 h-3.5 text-rose-400" />
+            <h4 class="text-rose-400 font-bold text-[10px] uppercase tracking-wider m-0">Edukasi Bahaya Merokok</h4>
+          </div>
+          <p class="text-slate-200 text-[10px] leading-relaxed m-0 text-left">
+            {{ store.locale === 'id' ? store.currentOrgan.id_local.smokingEffects : store.currentOrgan.en.smokingEffects }}
+          </p>
+        </div>
+      </Html>
     </TresCanvas>
 
     <!-- Interactive AR Viewer overlay indicators -->
@@ -171,8 +137,9 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { TresCanvas } from '@tresjs/core'
-import { OrbitControls } from '@tresjs/cientos'
+import { OrbitControls, GLTFModel, Html } from '@tresjs/cientos'
 import { useSimulationStore } from '@/stores/simulation'
+import { AlertOctagon } from 'lucide-vue-next'
 
 const store = useSimulationStore()
 

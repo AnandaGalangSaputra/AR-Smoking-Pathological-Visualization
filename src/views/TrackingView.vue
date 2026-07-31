@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen w-full relative overflow-hidden bg-slate-950 flex flex-col pt-24 pb-6 px-6">
+  <div class="min-h-screen w-full relative overflow-hidden bg-slate-950 flex flex-col pt-24 pb-6 pl-24 md:pl-28 pr-6">
     <!-- Camera Feed Area (Fullscreen Background) -->
     <div class="absolute inset-0 z-0 bg-slate-950">
       <!-- Live Video stream -->
@@ -14,50 +14,11 @@
       <!-- Grid & Scanline overlay matching video size -->
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60 pointer-events-none"></div>
 
-      <!-- Human Body Silhouette Hologram Overlay -->
-      <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-        <svg 
-          class="w-auto h-[70vh] text-cyan-400/30 transition-all duration-1000"
-          :class="[
-            store.trackingStatus === 'tracking' ? 'animate-[pulse_1.5s_infinite_ease-in-out] text-cyan-400/50 scale-[1.02]' : '',
-            store.trackingStatus === 'success' ? 'text-emerald-400/60 scale-100 glow-shadow-healthy' : ''
-          ]"
-          viewBox="0 0 100 200" 
-          fill="none" 
-          stroke="currentColor" 
-          stroke-width="1.5"
-        >
-          <!-- Head/Skull -->
-          <circle cx="50" cy="25" r="12" />
-          <circle cx="50" cy="25" r="4" stroke-dasharray="2,2" />
-          
-          <!-- Neck & Shoulders -->
-          <line x1="50" y1="37" x2="50" y2="48" />
-          <line x1="30" y1="48" x2="70" y2="48" />
-          
-          <!-- Spine/Torso -->
-          <line x1="50" y1="48" x2="50" y2="105" />
-          <line x1="30" y1="48" x2="25" y2="105" />
-          <line x1="70" y1="48" x2="75" y2="105" />
-          
-          <!-- Pelvis -->
-          <line x1="25" y1="105" x2="75" y2="105" />
-          
-          <!-- Arms -->
-          <line x1="30" y1="48" x2="22" y2="90" />
-          <line x1="70" y1="48" x2="78" y2="90" />
-          
-          <!-- Legs -->
-          <line x1="35" y1="105" x2="35" y2="185" />
-          <line x1="65" y1="105" x2="65" y2="185" />
-          
-          <!-- Tracking Node Rings -->
-          <circle v-if="store.trackingStatus !== 'idle'" cx="50" cy="37" r="2.5" class="fill-current text-cyan-300" />
-          <circle v-if="store.trackingStatus !== 'idle'" cx="50" cy="70" r="2.5" class="fill-current text-cyan-300" />
-          <circle v-if="store.trackingStatus !== 'idle'" cx="30" y1="48" cy="48" r="2.5" class="fill-current text-cyan-300" />
-          <circle v-if="store.trackingStatus !== 'idle'" cx="70" y1="48" cy="48" r="2.5" class="fill-current text-cyan-300" />
-          <circle v-if="store.trackingStatus === 'success'" cx="50" cy="25" r="15" stroke="rgba(16,185,129,0.3)" stroke-width="1" />
-        </svg>
+      <!-- Human Body 3D Hologram Overlay -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-10">
+        <div class="w-full h-[70vh] max-w-xl">
+          <TrackingViewer3D />
+        </div>
       </div>
     </div>
 
@@ -143,6 +104,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useSimulationStore } from '@/stores/simulation'
 import TrackingStatus from '@/components/TrackingStatus.vue'
+import TrackingViewer3D from '@/components/TrackingViewer3D.vue'
 import { Camera, ArrowRight } from 'lucide-vue-next'
 
 const router = useRouter()

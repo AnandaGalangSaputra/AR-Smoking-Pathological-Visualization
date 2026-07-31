@@ -116,11 +116,44 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, watch, onMounted, onUnmounted } from 'vue'
 import { useSimulationStore } from '@/stores/simulation'
 import { ChevronLeft, ChevronRight, Play, Pause, RotateCcw } from 'lucide-vue-next'
 
 const store = useSimulationStore()
+
+// Audio Setup
+let inhaleAudio = null
+let crackleAudio = null
+
+onMounted(() => {
+  inhaleAudio = new Audio('/audio/inhale.mp3')
+  crackleAudio = new Audio('/audio/dragon-studio-fire-crackling-356123.mp3')
+  crackleAudio.loop = true
+})
+
+onUnmounted(() => {
+  if (crackleAudio) crackleAudio.pause()
+  if (inhaleAudio) inhaleAudio.pause()
+})
+
+watch(() => store.isSimulating, (isSim) => {
+  if (!crackleAudio) return
+  if (isSim) {
+    crackleAudio.play().catch(e => console.warn('Audio playback prevented by browser'))
+  } else {
+    crackleAudio.pause()
+  }
+})
+
+watch(() => store.currentOrganIndex, (idx) => {
+  if (!inhaleAudio) return
+  // Play inhale at mouth stage (1) and lungs stage (3,4)
+  if (idx === 1 || idx >= 3) {
+     inhaleAudio.currentTime = 0
+     inhaleAudio.play().catch(e => console.warn('Audio playback prevented by browser'))
+  }
+})
 
 const progressPercent = computed(() => {
   const total = store.organs.length - 1

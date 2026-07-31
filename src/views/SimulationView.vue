@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen w-full relative bg-slate-950 flex flex-col pt-24 pb-6 px-6 overflow-hidden">
+  <div class="min-h-screen w-full relative bg-slate-950 flex flex-col pt-24 pb-6 pl-24 md:pl-28 pr-6 overflow-hidden">
     <!-- Main Workspace Grid -->
     <div class="flex-1 flex flex-col lg:flex-row gap-6 relative z-10">
       
